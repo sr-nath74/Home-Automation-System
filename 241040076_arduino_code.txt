@@ -1,0 +1,63 @@
+// See the Device Info tab, or Template settings
+#define BLYNK_TEMPLATE_ID "TMPLVF02g-kd"
+#define BLYNK_DEVICE_NAME "home02"
+#define BLYNK_AUTH_TOKEN "Ax1YCeHkwz2bzQiieOrnSakSeA9kzu-V"
+// Comment this out to disable prints and save space
+#define BLYNK_PRINT Serial
+#include <ESP8266_Lib.h>
+#include <BlynkSimpleShieldEsp8266.h>
+char auth[] = BLYNK_AUTH_TOKEN;
+// Your WiFi credentials.
+// Set password to "" for open networks.
+char ssid[] = "Honor 9X Pro";
+char pass[] = "wpass3055";
+// Hardware Serial on Mega, Leonardo, Micro...
+//#define EspSerial Serial1
+// or Software Serial on Uno, Nano...
+#include <SoftwareSerial.h>
+SoftwareSerial EspSerial(2 , 3); // RX, TX
+// Your ESP8266 baud rate:
+#define ESP8266_BAUD 38400
+ESP8266 wifi(&EspSerial);
+// This function will be called every time Slider Widget
+// in Blynk app writes values to the Virtual Pin V1
+BLYNK_WRITE(V1)
+{
+int pinValue1 = param.asInt();
+digitalWrite(10,pinValue1);
+}
+BLYNK_WRITE(V2)
+{
+int pinValue2 = param.asInt(); // assigning incoming value from pin V1 to a variable
+digitalWrite(11,pinValue2);
+}
+BLYNK_WRITE(V3)
+{
+int pinValue3 = param.asInt(); // assigning incoming value from pin V1 to a variable
+digitalWrite(12,pinValue3);
+}
+BLYNK_WRITE(V4)
+{
+int pinValue4 = param.asInt(); // assigning incoming value from pin V1 to a variable
+digitalWrite(9,pinValue4);
+}
+void setup()
+{
+pinMode(10,OUTPUT);
+pinMode(11,OUTPUT);
+pinMode(12,OUTPUT);
+pinMode(9,OUTPUT);
+// Debug console
+Serial.begin(115200);
+// Set ESP8266 baud rate
+EspSerial.begin(ESP8266_BAUD);
+delay(10);
+//Blynk.begin(auth, wifi, ssid, pass);
+// You can also specify server:
+Blynk.begin(auth, wifi, ssid, pass, "blynk.cloud", 80);
+//Blynk.begin(auth, wifi, ssid, pass, IPAddress(192,168,1,100), 8080);
+}
+void loop()
+{
+Blynk.run();
+}
